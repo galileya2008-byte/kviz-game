@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 260" role="img" aria-label="Утёнок-девочка в розовой шляпке с подарком">
+  <defs>
+    <linearGradient id="mascot-halo" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fdf6ea"/>
+      <stop offset="100%" stop-color="#e8e0d4"/>
+    </linearGradient>
+    <linearGradient id="mascot-hat" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#e8b4b8"/>
+      <stop offset="100%" stop-color="#c97a82"/>
+    </linearGradient>
+    <linearGradient id="mascot-gift" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#9c3838"/>
+      <stop offset="100%" stop-color="#d4a84b"/>
+    </linearGradient>
+  </defs>
+  <circle cx="110" cy="118" r="98" fill="url(#mascot-halo)" opacity="0.95"/>
+  <ellipse cx="110" cy="92" rx="72" ry="22" fill="#c97a82" opacity="0.9"/>
+  <ellipse cx="110" cy="72" rx="46" ry="34" fill="url(#mascot-hat)"/>
+  <ellipse cx="110" cy="78" rx="44" ry="12" fill="#8b3034" opacity="0.2"/>
+  <rect x="78" y="68" width="64" height="10" rx="3" fill="#fef3c7" opacity="0.9"/>
+  <ellipse cx="110" cy="102" rx="50" ry="44" fill="#ffe066"/>
+  <ellipse cx="110" cy="108" rx="46" ry="38" fill="#ffd43b"/>
+  <ellipse cx="74" cy="108" rx="10" ry="7" fill="#ffb4c4" opacity="0.65"/>
+  <ellipse cx="146" cy="108" rx="10" ry="7" fill="#ffb4c4" opacity="0.65"/>
+  <ellipse cx="92" cy="96" rx="11" ry="14" fill="#3d3555"/>
+  <ellipse cx="128" cy="96" rx="11" ry="14" fill="#3d3555"/>
+  <ellipse cx="95" cy="92" rx="4" ry="5" fill="#fff"/>
+  <ellipse cx="131" cy="92" rx="4" ry="5" fill="#fff"/>
+  <path d="M98 118 Q110 128 122 118 L110 132 Z" fill="#ff922b"/>
+  <path d="M62 145 Q110 138 158 145 L168 210 Q110 228 52 210 Z" fill="#2d6b56"/>
+  <path d="M72 148 Q110 142 148 148 L155 200 Q110 215 65 200 Z" fill="#3d8a6f" opacity="0.88"/>
+  <ellipse cx="58" cy="168" rx="14" ry="22" fill="#ffe066" transform="rotate(-25 58 168)"/>
+  <ellipse cx="162" cy="168" rx="14" ry="22" fill="#ffe066" transform="rotate(25 162 168)"/>
+  <rect x="75" y="168" width="70" height="58" rx="8" fill="url(#mascot-gift)"/>
+  <rect x="105" y="168" width="10" height="58" fill="#fbbf24" opacity="0.9"/>
+  <path d="M70 168 L110 148 L150 168" fill="#fde68a"/>
+  <ellipse cx="110" cy="168" rx="18" ry="8" fill="#fcd34d"/>
+  <circle cx="78" cy="188" r="12" fill="#ffe066"/>
+  <circle cx="142" cy="188" r="12" fill="#ffe066"/>
+  <circle cx="44" cy="78" r="3" fill="#fff" opacity="0.9"/>
+  <circle cx="176" cy="88" r="2.5" fill="#fff" opacity="0.85"/>
+  <circle cx="188" cy="140" r="2" fill="#fde68a"/>
+  <circle cx="32" cy="150" r="2" fill="#b8860b"/>
+</svg>

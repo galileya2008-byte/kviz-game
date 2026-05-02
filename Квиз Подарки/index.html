@@ -1,0 +1,778 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Дары и подарки — мини-квиз</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Onest:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --paper: #f9f4ec;
+      --paper-2: #ebe4d8;
+      --ink: #2a221c;
+      --ink-muted: #5e5349;
+      --berry: #9c3838;
+      --berry-deep: #6e2828;
+      --gold: #b8860b;
+      --gold-bright: #d4a84b;
+      --pine: #1f4d3e;
+      --pine-soft: #2d6b56;
+      --blush: #c9a29a;
+      --card: rgba(255, 252, 247, 0.94);
+      --card-edge: rgba(42, 34, 28, 0.08);
+      --shadow-deep: 0 28px 60px -24px rgba(42, 34, 28, 0.28);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --font-display: "Cormorant Garamond", "Times New Roman", serif;
+      --font-ui: "Onest", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100dvh;
+      font-family: var(--font-ui);
+      font-weight: 500;
+      color: var(--ink);
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(ellipse 130% 90% at 0% -10%, rgba(156, 56, 56, 0.11) 0%, transparent 55%),
+        radial-gradient(ellipse 90% 70% at 100% 15%, rgba(31, 77, 62, 0.14) 0%, transparent 50%),
+        radial-gradient(ellipse 70% 50% at 50% 100%, rgba(184, 134, 11, 0.12) 0%, transparent 55%),
+        linear-gradient(168deg, #fdfaf5 0%, var(--paper-2) 100%);
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0.055;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    .bg-float {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .float-item {
+      position: absolute;
+      font-size: clamp(1.35rem, 3.8vw, 2.2rem);
+      opacity: 0.22;
+      filter: grayscale(0.15);
+      animation: floaty 9s ease-in-out infinite;
+    }
+
+    .float-item:nth-child(1) { left: 6%; top: 14%; animation-delay: 0s; }
+    .float-item:nth-child(2) { right: 8%; top: 22%; animation-delay: -2.2s; }
+    .float-item:nth-child(3) { left: 12%; bottom: 16%; animation-delay: -4s; }
+    .float-item:nth-child(4) { right: 14%; bottom: 22%; animation-delay: -1s; }
+    .float-item:nth-child(5) { left: 48%; top: 6%; animation-delay: -3.5s; font-size: 1.65rem; }
+    .float-item:nth-child(6) { right: 38%; bottom: 8%; animation-delay: -5s; }
+
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0) rotate(-6deg); }
+      50% { transform: translateY(-16px) rotate(6deg); }
+    }
+
+    @keyframes sparkle {
+      0%, 100% { opacity: 0.45; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.15); }
+    }
+
+    @keyframes riseIn {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes cardIn {
+      from {
+        opacity: 0;
+        transform: translateY(22px) rotate(-0.4deg) scale(0.98);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg) scale(1);
+      }
+    }
+
+    @keyframes ribbonShine {
+      0%, 100% { opacity: 0.35; }
+      50% { opacity: 0.75; }
+    }
+
+    .wrap {
+      position: relative;
+      z-index: 1;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0.5rem 1.25rem 2.75rem;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .mascot-wrap {
+      margin: 0 auto -0.85rem;
+      padding: 0;
+      position: relative;
+      z-index: 3;
+      align-self: flex-start;
+      margin-left: clamp(0.25rem, 4vw, 1.5rem);
+      transform: rotate(-3deg);
+      animation: mascotBob 3.2s ease-in-out infinite;
+    }
+
+    .mascot-svg {
+      display: block;
+      width: min(152px, 36vw);
+      height: auto;
+      margin: 0;
+      border-radius: 20px;
+      overflow: visible;
+      filter: drop-shadow(0 14px 32px rgba(42, 34, 28, 0.2));
+    }
+
+    @keyframes mascotBob {
+      0%, 100% { transform: rotate(-3deg) translateY(0); }
+      50% { transform: rotate(-3deg) translateY(-7px); }
+    }
+
+    .card {
+      position: relative;
+      background: var(--card);
+      backdrop-filter: blur(12px);
+      border-radius: 22px;
+      padding: 1.85rem 1.55rem;
+      border: 1px solid var(--card-edge);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.65) inset,
+        var(--shadow-deep);
+      animation: cardIn 0.65s var(--ease-out) both;
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: min(120px, 38%);
+      height: min(120px, 38%);
+      border-radius: 0 21px 0 100%;
+      background: linear-gradient(135deg, transparent 42%, rgba(184, 134, 11, 0.14) 42%, rgba(156, 56, 56, 0.08) 100%);
+      pointer-events: none;
+      animation: ribbonShine 5s ease-in-out infinite;
+    }
+
+    #screen-start:not(.hidden) > * {
+      animation: riseIn 0.58s var(--ease-out) both;
+    }
+
+    #screen-start:not(.hidden) > *:nth-child(1) { animation-delay: 0.04s; }
+    #screen-start:not(.hidden) > *:nth-child(2) { animation-delay: 0.1s; }
+    #screen-start:not(.hidden) > *:nth-child(3) { animation-delay: 0.16s; }
+    #screen-start:not(.hidden) > *:nth-child(4) { animation-delay: 0.22s; }
+    #screen-start:not(.hidden) > *:nth-child(5) { animation-delay: 0.28s; }
+    #screen-start:not(.hidden) > *:nth-child(6) { animation-delay: 0.34s; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--pine);
+      background: rgba(31, 77, 62, 0.1);
+      padding: 0.4rem 0.85rem;
+      border-radius: 999px;
+      margin-bottom: 0.85rem;
+      border: 1px solid rgba(31, 77, 62, 0.12);
+    }
+
+    .badge .star {
+      animation: sparkle 1.8s ease-in-out infinite;
+    }
+
+    h1 {
+      font-family: var(--font-display);
+      font-size: clamp(1.65rem, 5.2vw, 2.05rem);
+      font-weight: 700;
+      line-height: 1.12;
+      margin: 0 0 0.55rem;
+      color: var(--berry-deep);
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      font-size: 0.94rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      margin: 0 0 1.2rem;
+      line-height: 1.55;
+    }
+
+    .sub strong {
+      color: var(--berry);
+      font-weight: 600;
+    }
+
+    .progress {
+      height: 7px;
+      background: rgba(42, 34, 28, 0.08);
+      border-radius: 999px;
+      margin-bottom: 1.2rem;
+      overflow: hidden;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.7) inset;
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--pine-soft), var(--berry), var(--gold-bright));
+      transition: width 0.48s var(--ease-out);
+    }
+
+    .q-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--pine);
+      margin-bottom: 0.4rem;
+    }
+
+    .question {
+      font-family: var(--font-display);
+      font-size: 1.22rem;
+      font-weight: 600;
+      margin: 0 0 1.05rem;
+      line-height: 1.28;
+      color: var(--ink);
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .opt {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink);
+      padding: 0.88rem 1rem;
+      border-radius: 14px;
+      border: 1px solid rgba(42, 34, 28, 0.12);
+      background: linear-gradient(180deg, #fff 0%, #faf7f2 100%);
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-out), border-color 0.2s, box-shadow 0.2s;
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset;
+    }
+
+    .opt:hover {
+      border-color: rgba(156, 56, 56, 0.35);
+      box-shadow: 0 8px 24px -8px rgba(42, 34, 28, 0.12);
+      transform: translateY(-2px);
+    }
+
+    .opt:focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 2px;
+    }
+
+    .opt:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary {
+      position: relative;
+      isolation: isolate;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      width: 100%;
+      margin-top: 1rem;
+      padding: 1.02rem 1.2rem;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #fffaf5;
+      border: none;
+      border-radius: 14px;
+      cursor: pointer;
+      overflow: hidden;
+      background: linear-gradient(175deg, #b04343 0%, var(--berry-deep) 100%);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.12) inset,
+        0 14px 36px -10px rgba(110, 40, 40, 0.55);
+      transition: transform 0.2s var(--ease-out), box-shadow 0.2s;
+    }
+
+    .btn-primary::before {
+      content: "";
+      position: absolute;
+      z-index: 0;
+      inset: -40%;
+      background: linear-gradient(
+        55deg,
+        transparent 36%,
+        rgba(255, 255, 255, 0.18) 48%,
+        transparent 58%
+      );
+      animation: btnShine 4.5s ease-in-out infinite;
+    }
+
+    @keyframes btnShine {
+      0%, 100% { transform: translateX(-35%) rotate(0deg); opacity: 0; }
+      15% { opacity: 1; }
+      35% { transform: translateX(35%) rotate(0deg); opacity: 0; }
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow:
+        0 0 0 1px rgba(255, 255, 255, 0.18) inset,
+        0 18px 44px -12px rgba(110, 40, 40, 0.5);
+    }
+
+    .btn-primary:focus-visible {
+      outline: 2px solid var(--gold-bright);
+      outline-offset: 3px;
+    }
+
+    .btn-primary__label {
+      position: relative;
+      z-index: 1;
+    }
+
+    .result-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.45rem, 4.5vw, 1.75rem);
+      font-weight: 700;
+      margin: 0 0 0.65rem;
+      color: var(--berry-deep);
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    .result-text {
+      font-size: 0.95rem;
+      font-weight: 500;
+      line-height: 1.58;
+      color: var(--ink-muted);
+      margin: 0 0 1rem;
+    }
+
+    .result-offer {
+      margin: 0 0 1.1rem;
+      padding: 1.05rem 1.15rem;
+      border-radius: 14px;
+      background: linear-gradient(165deg, rgba(31, 77, 62, 0.06) 0%, rgba(156, 56, 56, 0.05) 100%);
+      border: 1px solid rgba(42, 34, 28, 0.1);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset;
+    }
+
+    .result-offer p {
+      margin: 0 0 0.68rem;
+      font-size: 0.9rem;
+      font-weight: 500;
+      line-height: 1.55;
+      color: var(--ink);
+    }
+
+    .result-offer p:last-child {
+      margin-bottom: 0;
+    }
+
+    .result-offer .muted {
+      color: var(--ink-muted);
+      font-size: 0.88rem;
+    }
+
+    .result-offer strong.why {
+      color: var(--pine);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .confetti-piece {
+      position: fixed;
+      width: 8px;
+      height: 8px;
+      border-radius: 2px;
+      pointer-events: none;
+      z-index: 10;
+      animation: confettiFall 2.2s ease-out forwards;
+    }
+
+    @keyframes confettiFall {
+      to {
+        transform: translateY(100vh) rotate(720deg);
+        opacity: 0;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .float-item,
+      .mascot-wrap,
+      .badge .star,
+      .card::before,
+      .btn-primary::before {
+        animation: none !important;
+      }
+
+      .card,
+      #screen-start:not(.hidden) > * {
+        animation: none !important;
+      }
+
+      .progress-bar {
+        transition: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-float" aria-hidden="true">
+    <span class="float-item">🎁</span>
+    <span class="float-item">✨</span>
+    <span class="float-item">🎀</span>
+    <span class="float-item">💝</span>
+    <span class="float-item">🌸</span>
+    <span class="float-item">⭐</span>
+  </div>
+
+  <div class="wrap">
+    <div class="mascot-wrap">
+      <svg
+        class="mascot-svg"
+        xmlns="http://www.w3.org/2000/svg"
+        viewBox="0 0 220 260"
+        width="220"
+        height="260"
+        role="img"
+        aria-label="Утёнок-девочка в розовой шляпке с подарком в руках"
+      >
+        <defs>
+          <linearGradient id="mascot-halo" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#fdf6ea" />
+            <stop offset="100%" stop-color="#e8e0d4" />
+          </linearGradient>
+          <linearGradient id="mascot-hat" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#e8b4b8" />
+            <stop offset="100%" stop-color="#c97a82" />
+          </linearGradient>
+          <linearGradient id="mascot-gift" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="#9c3838" />
+            <stop offset="100%" stop-color="#d4a84b" />
+          </linearGradient>
+        </defs>
+        <circle cx="110" cy="118" r="98" fill="url(#mascot-halo)" opacity="0.95" />
+        <ellipse cx="110" cy="92" rx="72" ry="22" fill="#c97a82" opacity="0.9" />
+        <ellipse cx="110" cy="72" rx="46" ry="34" fill="url(#mascot-hat)" />
+        <ellipse cx="110" cy="78" rx="44" ry="12" fill="#8b3034" opacity="0.2" />
+        <rect x="78" y="68" width="64" height="10" rx="3" fill="#fef3c7" opacity="0.9" />
+        <ellipse cx="110" cy="102" rx="50" ry="44" fill="#ffe066" />
+        <ellipse cx="110" cy="108" rx="46" ry="38" fill="#ffd43b" />
+        <ellipse cx="74" cy="108" rx="10" ry="7" fill="#ffb4c4" opacity="0.65" />
+        <ellipse cx="146" cy="108" rx="10" ry="7" fill="#ffb4c4" opacity="0.65" />
+        <ellipse cx="92" cy="96" rx="11" ry="14" fill="#3d3555" />
+        <ellipse cx="128" cy="96" rx="11" ry="14" fill="#3d3555" />
+        <ellipse cx="95" cy="92" rx="4" ry="5" fill="#fff" />
+        <ellipse cx="131" cy="92" rx="4" ry="5" fill="#fff" />
+        <path d="M98 118 Q110 128 122 118 L110 132 Z" fill="#ff922b" />
+        <path d="M62 145 Q110 138 158 145 L168 210 Q110 228 52 210 Z" fill="#2d6b56" />
+        <path d="M72 148 Q110 142 148 148 L155 200 Q110 215 65 200 Z" fill="#3d8a6f" opacity="0.88" />
+        <ellipse cx="58" cy="168" rx="14" ry="22" fill="#ffe066" transform="rotate(-25 58 168)" />
+        <ellipse cx="162" cy="168" rx="14" ry="22" fill="#ffe066" transform="rotate(25 162 168)" />
+        <rect x="75" y="168" width="70" height="58" rx="8" fill="url(#mascot-gift)" />
+        <rect x="105" y="168" width="10" height="58" fill="#fbbf24" opacity="0.9" />
+        <path d="M70 168 L110 148 L150 168" fill="#fde68a" />
+        <ellipse cx="110" cy="168" rx="18" ry="8" fill="#fcd34d" />
+        <circle cx="78" cy="188" r="12" fill="#ffe066" />
+        <circle cx="142" cy="188" r="12" fill="#ffe066" />
+        <circle cx="44" cy="78" r="3" fill="#fff" opacity="0.9" />
+        <circle cx="176" cy="88" r="2.5" fill="#fff" opacity="0.85" />
+        <circle cx="188" cy="140" r="2" fill="#fde68a" />
+        <circle cx="32" cy="150" r="2" fill="#b8860b" />
+      </svg>
+    </div>
+
+    <div id="screen-start" class="card">
+      <div class="badge"><span class="star">✨</span> 7 вопросов — 3 минуты</div>
+      <h1>Готовы к обмену дарами?</h1>
+      <p class="sub">
+        Лёгкий квиз про <strong>принятие</strong> и <strong>дарение</strong>: в здоровом потоке подарков важны обе стороны.
+        В конце — идея, как это мягко развернуть через нейрографику.
+      </p>
+      <div class="progress" aria-hidden="true"><div class="progress-bar" id="progress-start" style="width: 0%"></div></div>
+      <button type="button" class="btn-primary" id="btn-start">
+        <span class="btn-primary__label">Начать с удовольствием 🎈</span>
+      </button>
+    </div>
+
+    <div id="screen-quiz" class="card hidden">
+      <div class="progress" role="progressbar" aria-valuemin="0" aria-valuemax="7" id="progress-wrap">
+        <div class="progress-bar" id="progress-bar"></div>
+      </div>
+      <div class="q-num" id="q-label"></div>
+      <p class="question" id="q-text"></p>
+      <div class="options" id="q-options"></div>
+    </div>
+
+    <div id="screen-result" class="card hidden">
+      <div class="badge"><span class="star">🎁</span> Ваш поток</div>
+      <h2 class="result-title" id="result-title"></h2>
+      <p class="result-text" id="result-text"></p>
+      <div class="result-offer">
+        <p>
+          Занятие — это <strong>работа с нейрографикой</strong>: линия и образ помогают нервной системе спокойнее пройти тему даров и подарков — и принятия, и отдачи, без давления «надо успеть всё понять головой».
+        </p>
+        <p class="muted">
+          <strong class="why">Почему это важно:</strong> такой формат связывает желание, тело и картинку цели — проще увидеть свои опоры и шаги, а не застревать в стыде, вине или перегрузе при обмене.
+        </p>
+        <p class="muted">
+          <strong>Доступ навсегда:</strong> после мастер-класса запись остаётся у вас без срока — вы сможете возвращаться к практике и снова проживать тему даров и подарков, когда почувствуете настоящее желание, в своём темпе.
+        </p>
+      </div>
+      <a class="btn-primary" id="btn-cta" href="#" target="_blank" rel="noopener noreferrer" style="text-decoration: none">
+        <span class="btn-primary__label">Записаться на мастер-класс «Дары и подарки» ✨</span>
+      </a>
+      <button type="button" class="opt" id="btn-retry" style="margin-top: 1rem">Пройти ещё раз</button>
+    </div>
+  </div>
+
+  <script>
+    const MASTERCLASS_URL = "https://neirogalina.ru/podari";
+
+    const questions = [
+      {
+        text: "Когда вам делают подарок, что ближе к правде?",
+        options: [
+          { label: "Радость и тепло — хочется поблагодарить от сердца", scores: { give: 1, receive: 2 } },
+          { label: "Сразу думаю, как отблагодарить «равным»", scores: { give: 2, receive: 0 } },
+          { label: "Смущение: не привык(ла) принимать", scores: { give: 1, receive: -1 } },
+          { label: "Скорее тревога: вдруг я что-то должен(на)", scores: { give: 0, receive: -2 } }
+        ]
+      },
+      {
+        text: "Вам проще — дарить или принимать?",
+        options: [
+          { label: "Проще дарить — принимать учусь", scores: { give: 2, receive: -1 } },
+          { label: "Проще принимать — дарить иногда сложнее", scores: { give: -1, receive: 2 } },
+          { label: "И то и другое даётся примерно одинаково", scores: { give: 2, receive: 2 } },
+          { label: "Оба варианта выматывают — хочется спокойнее", scores: { give: -1, receive: -1 } }
+        ]
+      },
+      {
+        text: "Подарок оказался «не в тему». Ваша первая реакция?",
+        options: [
+          { label: "Ценю внимание — можно обсудить с теплом", scores: { give: 1, receive: 2 } },
+          { label: "Вежливо скрываю разочарование", scores: { give: 1, receive: 0 } },
+          { label: "Чувствую вину или обиду", scores: { give: 0, receive: -2 } },
+          { label: "Сразу планирую, как отдарить «правильно»", scores: { give: 2, receive: -1 } }
+        ]
+      },
+      {
+        text: "Как часто вы дарите без повода — просто потому что захотелось?",
+        options: [
+          { label: "Часто — это про радость, а не про повод", scores: { give: 2, receive: 1 } },
+          { label: "Иногда, когда настроение «праздничное»", scores: { give: 1, receive: 1 } },
+          { label: "Редко — в основном по датам и поводам", scores: { give: 0, receive: 0 } },
+          { label: "Почти никогда — дарить для меня стресс", scores: { give: -2, receive: 0 } }
+        ]
+      },
+      {
+        text: "Что для вас в даре важнее всего?",
+        options: [
+          { label: "Момент и внимание — «меня видят»", scores: { give: 1, receive: 2 } },
+          { label: "Сама вещь — хочется попасть в ожидания", scores: { give: 1, receive: 0 } },
+          { label: "Симметрия: чтобы обмен ощущался честным", scores: { give: 2, receive: 0 } },
+          { label: "Сложно разделить — хочется всего и сразу спокойно", scores: { give: 0, receive: 1 } }
+        ]
+      },
+      {
+        text: "Готовы ли вы принимать подарок, даже если «сами себе не подарили бы»?",
+        options: [
+          { label: "Да — это про заботу другого человека", scores: { give: 1, receive: 2 } },
+          { label: "Стараюсь, но внутри сопротивление", scores: { give: 0, receive: 0 } },
+          { label: "Скорее нет — сначала надо «заслужить»", scores: { give: 0, receive: -2 } },
+          { label: "Зависит от того, кто дарит", scores: { give: 1, receive: 1 } }
+        ]
+      },
+      {
+        text: "Про взаимный обмен: что вы хотите усилить в ближайшее время?",
+        options: [
+          { label: "Принимать с лёгкостью и благодарностью", scores: { give: 0, receive: 2 } },
+          { label: "Дарить искренне, без перегруза", scores: { give: 2, receive: 0 } },
+          { label: "И то и другое — хочу цельный поток", scores: { give: 2, receive: 2 } },
+          { label: "Понять свои блоки — с чего начать", scores: { give: 1, receive: 1 } }
+        ]
+      }
+    ];
+
+    let idx = 0;
+    let giveScore = 0;
+    let receiveScore = 0;
+
+    const elStart = document.getElementById("screen-start");
+    const elQuiz = document.getElementById("screen-quiz");
+    const elResult = document.getElementById("screen-result");
+    const progressBar = document.getElementById("progress-bar");
+    const progressWrap = document.getElementById("progress-wrap");
+
+    function show(el) {
+      [elStart, elQuiz, elResult].forEach((e) => e.classList.add("hidden"));
+      el.classList.remove("hidden");
+    }
+
+    function burstConfetti() {
+      const colors = ["#9c3838", "#1f4d3e", "#d4a84b", "#c9a29a", "#fffaf5"];
+      for (let i = 0; i < 40; i++) {
+        const p = document.createElement("div");
+        p.className = "confetti-piece";
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.top = "-10px";
+        p.style.background = colors[Math.floor(Math.random() * colors.length)];
+        p.style.animationDuration = 1.8 + Math.random() * 1.2 + "s";
+        document.body.appendChild(p);
+        setTimeout(() => p.remove(), 3200);
+      }
+    }
+
+    function renderQuestion() {
+      const q = questions[idx];
+      document.getElementById("q-label").textContent = "Вопрос " + (idx + 1) + " из " + questions.length;
+      document.getElementById("q-text").textContent = q.text;
+      const opts = document.getElementById("q-options");
+      opts.innerHTML = "";
+      const pct = ((idx + 1) / questions.length) * 100;
+      progressBar.style.width = pct + "%";
+      progressWrap.setAttribute("aria-valuenow", String(idx + 1));
+
+      q.options.forEach((o, i) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt";
+        b.textContent = o.label;
+        b.addEventListener("click", () => {
+          giveScore += o.scores.give;
+          receiveScore += o.scores.receive;
+          idx++;
+          if (idx < questions.length) {
+            elQuiz.style.animation = "none";
+            void elQuiz.offsetWidth;
+            elQuiz.style.animation = "";
+            renderQuestion();
+          } else {
+            showResult();
+          }
+        });
+        opts.appendChild(b);
+      });
+    }
+
+    function showResult() {
+      burstConfetti();
+      show(elResult);
+      const g = giveScore;
+      const r = receiveScore;
+      const balance = g - r;
+
+      let title = "";
+      let text = "";
+
+      if (g >= 5 && r >= 5) {
+        title = "Вы в хорошем обмене";
+        text =
+          "И дарить, и принимать вам даётся относительно ровно — редкая и ценная база. Ниже — формат, как углубить поток: больше телесной лёгкости и ясности намерения в моменты обмена.";
+      } else if (r < 2 && g >= 3) {
+        title = "Сильнее включается дарение";
+        text =
+          "Вам проще отдавать, чем принимать — часто так защищается внутреннее пространство. На занятии можно мягко прожить «получать без долга» и выровнять обе стороны обмена.";
+      } else if (g < 2 && r >= 3) {
+        title = "Сильнее включается принятие";
+        text =
+          "Принимать получается легче, чем дарить без перегруза — возможно, есть страх «не угадать» или переработать. Практика помогает собрать ресурс на искренний дар без выгорания.";
+      } else if (g <= 0 || r <= 0) {
+        title = "Поток пока просит заботы";
+        text =
+          "И дарение, и принятие даются непросто — это не «плохо», а сигнал, что тема живая. Ниже — бережный формат развернуть обмен без давления и с удовольствием.";
+      } else {
+        title = "Вы на пороге баланса";
+        text =
+          "Есть и сильные стороны, и зоны напряжения — хороший момент собрать картину целиком и соединить «хочу дарить» и «могу принять» в одном опыте.";
+      }
+
+      if (Math.abs(balance) <= 1 && (g < 5 || r < 5)) {
+        title = "Почти симметрично";
+        text +=
+          " Небольшая перекосность между «входом» и «выходом» — нормальна; как раз про тонкую настройку этого равновесия.";
+      }
+
+      document.getElementById("result-title").textContent = title;
+      document.getElementById("result-text").textContent = text;
+    }
+
+    document.getElementById("btn-start").addEventListener("click", () => {
+      idx = 0;
+      giveScore = 0;
+      receiveScore = 0;
+      show(elQuiz);
+      renderQuestion();
+    });
+
+    const ctaLink = document.getElementById("btn-cta");
+    const ctaUrl = (MASTERCLASS_URL || "").trim();
+    if (ctaUrl.startsWith("http")) {
+      ctaLink.href = ctaUrl;
+    }
+    ctaLink.addEventListener("click", (e) => {
+      if (!ctaUrl.startsWith("http")) {
+        e.preventDefault();
+        alert("Добавьте ссылку на запись в переменную MASTERCLASS_URL в файле index.html.");
+      }
+    });
+
+    document.getElementById("btn-retry").addEventListener("click", () => {
+      idx = 0;
+      giveScore = 0;
+      receiveScore = 0;
+      show(elQuiz);
+      renderQuestion();
+    });
+  </script>
+</body>
+</html>
